@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Word Sprout — grow a word from 3 letters to 7</title>
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>🌱 WORD SPROUT</h1>
+      <p>Change one letter — or add one letter. Grow a 3-letter seed into a 7-letter word.</p>
+    </div>
+    <div class="sprout-big" aria-hidden="true">🌸</div>
+  </header>
+
+  <div class="stats" aria-label="Game status">
+    <div class="stat"><div class="label">Score</div><div class="value" id="stat-score">0</div></div>
+    <div class="stat"><div class="label">Moves left</div><div class="value" id="stat-moves">12</div></div>
+    <div class="stat"><div class="label">Words grown</div><div class="value" id="stat-words">0</div></div>
+    <div class="stat">
+      <div class="label">Growth: seed → flower</div>
+      <div class="growth-track" id="growth-track" aria-label="Word length progress"></div>
+    </div>
+  </div>
+
+  <main class="board">
+    <h2 id="board-title">Your word</h2>
+    <p class="turn-line" id="turn-line"></p>
+
+    <p class="tile-label">Current word</p>
+    <div class="tiles" id="current-tiles"></div>
+
+    <p class="tile-label" id="guess-label">Your next word — type it, or tap the keys</p>
+    <div class="tiles" id="guess-tiles"></div>
+
+    <div class="guess-row" id="guess-row">
+      <input id="guess-input" type="text" autocomplete="off" autocapitalize="characters"
+        spellcheck="false" maxlength="7" placeholder="TYPE A WORD"
+        aria-label="Your next word">
+      <button class="btn-main" id="btn-submit" type="button">Grow it ⏎</button>
+      <button class="btn-gold" id="btn-hint" type="button">💡 Hint</button>
+      <button class="btn-plain" id="btn-new" type="button">↺ New round</button>
+      <button class="btn-plain" id="btn-howto" type="button">? How to play</button>
+    </div>
+
+    <div class="keyboard" id="keyboard" aria-label="On-screen keyboard"></div>
+
+    <div class="feedback info" id="feedback" role="status" aria-live="polite"></div>
+    <p class="hint-line hidden" id="hint-line"></p>
+
+    <section class="chain">
+      <h3>Your chain</h3>
+      <div class="chain-chips" id="chain-chips"></div>
+    </section>
+
+    <section class="panel hidden" id="howto-panel" aria-label="How to play">
+      <h2>How to play Word Sprout</h2>
+      <ul>
+        <li><strong>Goal:</strong> grow the seed word from <strong>3 letters to 7 letters</strong> in at most <strong>12 moves</strong>.</li>
+        <li><strong>Each turn, do one of two things:</strong> change <strong>exactly one letter</strong> (CAT → BAT), or <strong>add one letter</strong> anywhere and keep the old letters in order (BAT → BANG).</li>
+        <li><strong>Every word must be real</strong> — it has to be in this garden's word list. Wrong guesses are free: they never cost a move.</li>
+        <li><strong>Scoring:</strong> +10 a word, +25 for growing, and bonus points for rare letters (Q, Z, J, X, K). A clean round with no wrong guesses and no hints earns ★★★.</li>
+        <li><strong>The twist:</strong> you choose when to grow. Grow early and the word is long but hard to change; grow late and you may run out of moves.</li>
+      </ul>
+      <p class="example">Example chain: CAT → BAT → BAG → BANG → BANK → BLANK → … → PLANETS 🌸</p>
+      <p><strong>Controls:</strong> type with your keyboard (A–Z, Backspace, Enter) or click the letter keys and the Grow it button. Mouse and keyboard both work.</p>
+      <div class="panel-actions">
+        <button class="btn-main" id="btn-start" type="button">Start growing ▶</button>
+      </div>
+    </section>
+
+    <section class="panel hidden" id="end-panel" aria-label="Round over">
+      <h2 id="end-title"></h2>
+      <div class="stars" id="end-stars" aria-label="Star rating"></div>
+      <p class="end-score" id="end-score"></p>
+      <p id="end-detail"></p>
+      <div class="panel-actions">
+        <button class="btn-main" id="btn-again" type="button">Play again ▶</button>
+        <button class="btn-plain" id="btn-new-seed" type="button">New seed word</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>Word Sprout — an original word game. No network, no install: just this page.</footer>
+  <p class="status-line" id="status-line" role="status" aria-live="polite"></p>
+</div>
+<script type="module" src="./main.js"></script>
+</body>
+</html>

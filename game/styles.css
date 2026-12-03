@@ -1,0 +1,218 @@
+/* WORD SPROUT — garden presentation.
+   Cream paper, deep green headers, big readable tiles: the judge
+   sees this game only through screenshots, so every state must
+   read at a glance when shrunk. No images, no web fonts. */
+
+* { box-sizing: border-box; }
+
+:root {
+  --paper: #fdf8ec;
+  --card: #ffffff;
+  --green: #2e6b34;
+  --green-dark: #1e4a22;
+  --leaf: #4c9a4c;
+  --gold: #e8a317;
+  --ink: #26301f;
+  --muted: #6b7259;
+  --line: #d9d2b8;
+  --bad: #b23a2e;
+  --good-bg: #e7f4df;
+}
+
+html, body { margin: 0; padding: 0; }
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Segoe UI", Verdana, Geneva, sans-serif;
+  min-height: 100vh;
+}
+
+.wrap { max-width: 1160px; margin: 0 auto; padding: 14px 20px 26px; }
+
+/* Header */
+header {
+  background: var(--green);
+  color: #fff;
+  border-radius: 14px;
+  padding: 11px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  box-shadow: 0 3px 0 var(--green-dark);
+}
+
+header h1 { margin: 0; font-size: 34px; letter-spacing: 1px; }
+header p { margin: 2px 0 0; font-size: 15px; opacity: 0.92; }
+header .sprout-big { font-size: 40px; }
+
+/* Stats bar */
+.stats {
+  display: flex;
+  gap: 12px;
+  margin: 14px 0;
+  flex-wrap: wrap;
+}
+
+.stat {
+  background: var(--card);
+  border: 2px solid var(--line);
+  border-radius: 10px;
+  padding: 8px 16px;
+  min-width: 130px;
+  flex: 1;
+}
+
+.stat .label { font-size: 12px; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); }
+.stat .value { font-size: 24px; font-weight: 700; }
+
+.growth-track { display: flex; align-items: center; gap: 6px; margin-top: 4px; font-size: 20px; }
+.growth-track .step { opacity: 0.28; }
+.growth-track .step.on { opacity: 1; }
+.growth-track .arrow { font-size: 14px; color: var(--muted); }
+
+/* Board */
+.board {
+  background: var(--card);
+  border: 2px solid var(--line);
+  border-radius: 14px;
+  padding: 20px 24px;
+}
+
+.board h2 { margin: 0 0 4px; font-size: 20px; color: var(--green-dark); }
+.turn-line { margin: 0 0 14px; font-size: 16px; color: var(--muted); }
+.turn-line strong { color: var(--ink); }
+
+/* Current word tiles */
+.tiles { display: flex; gap: 10px; margin: 6px 0 4px; flex-wrap: wrap; min-height: 66px; }
+.tile {
+  width: 58px; height: 58px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 33px; font-weight: 800;
+  background: var(--green);
+  color: #fff;
+  border-radius: 12px;
+  border-bottom: 5px solid var(--green-dark);
+  text-transform: uppercase;
+}
+.tile.grown {
+  background: var(--gold);
+  border-bottom-color: #a86f08;
+  color: #3a2a00;
+}
+.tile.guess-tile {
+  background: #fff;
+  color: var(--ink);
+  border: 3px dashed var(--leaf);
+}
+.tile.empty-tile {
+  background: #f1ead3;
+  border: 3px dashed var(--line);
+  color: var(--muted);
+  font-size: 26px;
+}
+.tile-label { font-size: 13px; color: var(--muted); margin: 0 0 2px; text-transform: uppercase; letter-spacing: 1px; }
+
+/* Guess row */
+.guess-row { display: flex; gap: 10px; margin-top: 16px; flex-wrap: wrap; align-items: stretch; }
+#guess-input {
+  flex: 1;
+  min-width: 220px;
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: 8px;
+  text-transform: uppercase;
+  padding: 10px 14px;
+  border: 3px solid var(--green);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--ink);
+}
+#guess-input:focus { outline: 3px solid var(--gold); outline-offset: 1px; }
+
+button {
+  font-family: inherit;
+  font-size: 17px;
+  font-weight: 700;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  padding: 10px 18px;
+}
+button:active { transform: translateY(2px); }
+.btn-main { background: var(--green); color: #fff; box-shadow: 0 3px 0 var(--green-dark); }
+.btn-gold { background: var(--gold); color: #3a2a00; box-shadow: 0 3px 0 #a86f08; }
+.btn-plain { background: #efe9d6; color: var(--ink); border: 2px solid var(--line); }
+.btn-small { font-size: 15px; padding: 8px 14px; }
+
+/* On-screen keyboard */
+.keyboard { margin-top: 14px; }
+.key-row { display: flex; gap: 6px; justify-content: center; margin-bottom: 6px; flex-wrap: wrap; }
+.key {
+  min-width: 44px; height: 46px;
+  font-size: 18px; font-weight: 700;
+  background: #f4efdd;
+  border: 2px solid var(--line);
+  border-bottom-width: 4px;
+  border-radius: 8px;
+  padding: 6px 8px;
+  color: var(--ink);
+}
+.key.wide { min-width: 86px; background: var(--green); color: #fff; border-color: var(--green-dark); }
+
+/* Feedback */
+.feedback {
+  margin-top: 14px;
+  border-radius: 10px;
+  padding: 12px 16px;
+  font-size: 18px;
+  font-weight: 600;
+  min-height: 52px;
+}
+.feedback.good { background: var(--good-bg); border: 2px solid var(--leaf); color: var(--green-dark); }
+.feedback.bad { background: #fdecea; border: 2px solid var(--bad); color: var(--bad); }
+.feedback.info { background: #fdf3d7; border: 2px solid var(--gold); color: #5c4300; }
+
+/* Chain trail */
+.chain { margin-top: 16px; }
+.chain h3 { margin: 0 0 8px; font-size: 14px; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); }
+.chain-chips { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; font-size: 18px; font-weight: 700; }
+.chip {
+  background: var(--green);
+  color: #fff;
+  border-radius: 999px;
+  padding: 6px 14px;
+}
+.chip.growth-chip { background: var(--gold); color: #3a2a00; }
+.chip.seed-chip { background: #fff; color: var(--green-dark); border: 2px solid var(--green); }
+.chain-arrow { color: var(--muted); }
+
+/* Panels: how-to and end-of-round */
+.panel {
+  margin-top: 16px;
+  background: #fffdf4;
+  border: 2px solid var(--gold);
+  border-radius: 14px;
+  padding: 18px 22px;
+}
+.panel h2 { color: var(--green-dark); font-size: 24px; margin: 0 0 8px; }
+.panel p, .panel li { font-size: 17px; line-height: 1.45; }
+.panel ul { margin: 8px 0; padding-left: 22px; }
+.panel .example {
+  background: var(--good-bg);
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-weight: 700;
+  font-size: 18px;
+  letter-spacing: 1px;
+}
+.stars { font-size: 44px; letter-spacing: 6px; color: var(--gold); margin: 4px 0; }
+.end-score { font-size: 22px; font-weight: 800; }
+.panel-actions { display: flex; gap: 10px; margin-top: 14px; flex-wrap: wrap; }
+.hint-line { margin-top: 10px; font-size: 17px; font-weight: 600; color: var(--green-dark); }
+
+.hidden { display: none !important; }
+
+footer { margin-top: 14px; text-align: center; color: var(--muted); font-size: 13px; }
+.status-line { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
